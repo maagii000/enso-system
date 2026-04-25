@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enso System - AI & Technology Company</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #080810;
+            --bg-secondary: #0D0818;
+            --bg-footer: #050508;
+            --accent: #7B5CFA;
+            --accent-rgb: 123, 92, 250;
+            --secondary: #131B2E;
+            --text-primary: #FFFFFF;
+            --text-secondary: #8892A4;
+            --font-heading: 'PT Serif', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        /* Glass Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(var(--accent-rgb), 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(8, 8, 16, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        nav.scrolled {
+            padding: 16px 60px;
+            border-bottom: 1px solid rgba(var(--accent-rgb), 0.2);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-mark {
+            color: var(--accent);
+            font-weight: 700;
+            font-family: var(--font-heading);
+            font-size: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background-color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-elem {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .pill-badge {
+            background: rgba(var(--accent-rgb), 0.1);
+            border: 1px solid rgba(var(--accent-rgb), 0.3);
+            color: var(--accent);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 32px;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .text-accent {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #fff;
+            animation: pulse-glow 2s infinite;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.5);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid var(--accent);
+        }
+
+        .btn-ghost:hover {
+            background-color: rgba(var(--accent-rgb), 0.1);
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(var(--accent-rgb), 0); }
+            100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-secondary);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        /* Global Sections */
+        .section {
+            padding: 120px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .service-card {
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px) !important;
+            box-shadow: 0 20px 60px rgba(var(--accent-rgb), 0.3);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .service-title {
+            font-size: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .service-body {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: rgba(var(--accent-rgb), 0.2);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            background-color: var(--bg-secondary);
+            width: 100%;
+        }
+
+        .projects-container {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .project-card {
+            flex: 1;
+            min-width: 320px;
+            padding: 40px 32px;
+            border-top: 2px solid var(--accent);
+            position: relative;
+        }
+
+        .project-card .card-badge {
+            font-size: 10px;
+            letter-spacing: 1px;
+            top: 20px;
+            right: 20px;
+        }
+
+        .project-title {
+            font-size: 24px;
+            margin-bottom: 16px;
+            margin-top: 8px;
+        }
+
+        .progress-container {
+            margin-top: 40px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0;
+            border-radius: 10px;
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Why Us Section */
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-size: 64px;
+            font-family: var(--font-heading);
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: radial-gradient(circle at center, rgba(123,92,250,0.15) 0%, var(--bg-primary) 70%);
+            padding: 160px 20px;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 56px;
+            margin-bottom: 24px;
+        }
+
+        .cta-contact {
+            margin-top: 48px;
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        .cta-contact span {
+            margin: 0 20px;
+            color: rgba(255,255,255,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-footer);
+            border-top: 1px solid rgba(var(--accent-rgb), 0.15);
+            padding: 60px 40px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .footer-left .logo-container {
+            margin-bottom: 16px;
+        }
+
+        .footer-left p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .footer-center {
+            display: flex;
+            justify-content: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-right {
+            text-align: right;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 56px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .section-title { font-size: 40px; }
+            .cta-title { font-size: 48px; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 20px 30px; }
+            nav.scrolled { padding: 16px 30px; }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background: rgba(8, 8, 16, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 100px 40px;
+                transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+                border-left: 1px solid rgba(var(--accent-rgb), 0.2);
+            }
+            
+            .nav-links.active { right: 0; }
+            .hamburger { display: flex; z-index: 101; }
+            
+            .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+            
+            .hero h1 { font-size: 44px; }
+            .hero p { font-size: 16px; margin-bottom: 32px; }
+            .btn-group { flex-direction: column; width: 100%; gap: 16px; }
+            .btn { width: 100%; }
+            
+            .services-grid { grid-template-columns: 1fr; }
+            .projects-container { flex-direction: column; }
+            .stats-container { gap: 48px; }
+            
+            .cta-title { font-size: 36px; }
+            .cta-section { padding: 100px 20px; }
+            .cta-contact { display: flex; flex-direction: column; gap: 16px; }
+            .cta-contact span { display: none; }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 48px;
+            }
+            .footer-left .logo-container { justify-content: center; }
+            .footer-center { justify-content: center; }
+            .footer-links { flex-direction: column; gap: 20px; }
+            .footer-right { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <a href="#" class="logo-container">
+            <span class="logo-mark">ES</span>
+            <span>Enso System</span>
+        </a>
+        <div class="nav-links">
+            <a href="#services">Үйлчилгээ</a>
+            <a href="#projects">Төсөл</a>
+            <a href="#contact">Холбоо барих</a>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <canvas id="bg-canvas"></canvas>
+        <div class="hero-content">
+            <div class="pill-badge hero-elem">🤖 AI-Powered Systems</div>
+            <h1 class="hero-elem">Mongolian Businesses-д<br><span class="text-accent">зориулсан AI System</span></h1>
+            <p class="hero-elem">Вэбсайтаас эхлээд бүрэн автоматжуулалт хүртэл — бизнесийн бүх шийдэл нэг дор</p>
+            <div class="btn-group hero-elem">
+                <a href="#contact" class="btn btn-primary">Үнэ мэдэх →</a>
+                <a href="#services" class="btn btn-ghost">Дэлгэрэнгүй</a>
+            </div>
+        </div>
+        <div class="scroll-indicator hero-elem">
+            <span>Scroll</span>
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+            </svg>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <h2 class="section-title">Бидний үйлчилгээ</h2>
+        <p class="section-subtitle">Таны бизнест яг тохирсон технологийн шийдлүүд</p>
+        
+        <div class="services-grid">
+            <div class="glass-card service-card">
+                <span class="card-badge">Most Popular</span>
+                <div class="service-icon">🌐</div>
+                <h3 class="service-title">Website Хөгжүүлэлт</h3>
+                <p class="service-body">Бүх төрлийн вэбсайт хийх үйлчилгээ. Landing page, E-commerce, Corporate сайт, Web app</p>
+            </div>
+            
+            <div class="glass-card service-card">
+                <div class="service-icon">📷</div>
+                <h3 class="service-title">Tracking System</h3>
+                <p class="service-body">Камер болон баркод ашиглан бүртгэлд орсон барааны нөөц болон бүх мэдээллийг харах боломжтой хяналтын систем</p>
+            </div>
+            
+            <div class="glass-card service-card">
+                <div class="service-icon">⚙️</div>
+                <h3 class="service-title">ERP System</h3>
+                <p class="service-body">Байгууллагын бүх мэдээллийг нэгтгэсэн санхүү болон дотоод удирдлагын систем</p>
+            </div>
+            
+            <div class="glass-card service-card">
+                <div class="service-icon">🤖</div>
+                <h3 class="service-title">Agentic AI</h3>
+                <p class="service-body">Тухайн байгууллага доторх бие даасан, тусгай аюулгүй байдлыг амласан, сургагдсан тусгай хиймэл оюун ухаан</p>
+            </div>
+            
+            <div class="glass-card service-card">
+                <div class="service-icon">💬</div>
+                <h3 class="service-title">Website + App Chatbot</h3>
+                <p class="service-body">Хувийн байгууллага болон газруудад тохирсон мэдээлэлтэй холбоотой ухаалаг chatbot</p>
+            </div>
+            
+            <div class="glass-card service-card">
+                <div class="service-icon">⚡</div>
+                <h3 class="service-title">Full Automation</h3>
+                <p class="service-body">Бүх төрлийн automation хийнэ — бүх л давтагддаг ажлыг автоматжуулж цаг, мөнгө хэмнэнэ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects">
+        <div class="section">
+            <h2 class="section-title">Хөгжүүлэгдэж буй төсөл</h2>
+            <p class="section-subtitle">Удахгүй нээгдэх дэвшилтэт технологийн шийдлүүд</p>
+            
+            <div class="projects-container">
+                <div class="glass-card project-card">
+                    <span class="card-badge">COMING SOON</span>
+                    <div class="service-icon">🎥</div>
+                    <h3 class="project-title">AI Tracking System</h3>
+                    <p class="service-body">Хяналтын камертай хиймэл оюун ухааныг холбож ажлын хяналт бий болгох автомат tracking систем</p>
+                    <div class="progress-container">
+                        <div class="progress-header"><span>Гүйцэтгэл</span><span>65%</span></div>
+                        <div class="progress-track"><div class="progress-fill" data-width="65"></div></div>
+                    </div>
+                </div>
+                
+                <div class="glass-card project-card">
+                    <span class="card-badge">COMING SOON</span>
+                    <div class="service-icon">📞</div>
+                    <h3 class="project-title">AI Call Center</h3>
+                    <p class="service-body">Хүний өмнөөс утсаар ярьж бүх л ажлыг хийх боломжтой тусгай хиймэл оюун ухаан</p>
+                    <div class="progress-container">
+                        <div class="progress-header"><span>Гүйцэтгэл</span><span>40%</span></div>
+                        <div class="progress-track"><div class="progress-fill" data-width="40"></div></div>
+                    </div>
+                </div>
+                
+                <div class="glass-card project-card">
+                    <span class="card-badge">COMING SOON</span>
+                    <div class="service-icon">🎬</div>
+                    <h3 class="project-title">AI UGC Ads</h3>
+                    <p class="service-body">Бодит үйлчлүүлэгчийн сэтгэгдэл хэлбэрийн AI зар — таны бүтээгдэхүүнд зориулсан</p>
+                    <div class="progress-container">
+                        <div class="progress-header"><span>Гүйцэтгэл</span><span>80%</span></div>
+                        <div class="progress-track"><div class="progress-fill" data-width="80"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="section">
+        <h2 class="section-title">Яагаад Enso System?</h2>
+        <div class="stats-container" style="margin-top: 80px;">
+            <div class="stat-item">
+                <div class="stat-number" data-target="50" data-suffix="+">0</div>
+                <div class="stat-label">Амжилттай төсөл</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="100" data-suffix="%">0</div>
+                <div class="stat-label">Үйлчлүүлэгчийн сэтгэл ханамж</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="24" data-suffix="/7">0</div>
+                <div class="stat-label">Техникийн дэмжлэг</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="3" data-suffix="x">0</div>
+                <div class="stat-label">Хурдан хүргэлт</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <h2 class="cta-title">Таны бизнест AI нэвтрүүлэх цаг болсон</h2>
+        <p class="section-subtitle" style="margin-bottom: 48px; font-size: 20px;">Өнөөдөр холбоо барьж, үнэгүй зөвлөгөө аваарай</p>
+        <a href="mailto:info@ensosystem.mn" class="btn btn-primary" style="padding: 20px 48px; font-size: 18px;">Холбоо барих →</a>
+        <div class="cta-contact">
+            📧 info@ensosystem.mn <span>|</span> 📱 +976 9900-0000
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <a href="#" class="logo-container">
+                    <span class="logo-mark">ES</span>
+                    <span>Enso System</span>
+                </a>
+                <p>Enso System LLC<br>Mongolian AI & Technology Company</p>
+            </div>
+            <div class="footer-center">
+                <div class="footer-links">
+                    <a href="#">Нүүр хуудас</a>
+                    <a href="#services">Үйлчилгээ</a>
+                    <a href="#projects">Төсөл</a>
+                    <a href="#contact">Холбоо барих</a>
+                </div>
+            </div>
+            <div class="footer-right">
+                <p>© 2025 Enso System LLC.<br>Бүх эрх хуулиар хамгаалагдсан.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        // === 1. Three.js Scene Setup ===
+        const canvas = document.getElementById('bg-canvas');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x080810);
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 5;
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Main Wireframe Sphere
+        const geometry = new THREE.SphereGeometry(2, 32, 32);
+        const material = new THREE.MeshBasicMaterial({ color: 0x7B5CFA, wireframe: true });
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+
+        // Glow Sphere
+        const glowGeometry = new THREE.SphereGeometry(2.1, 32, 32);
+        const glowMaterial = new THREE.MeshBasicMaterial({
+            color: 0x7B5CFA,
+            transparent: true,
+            opacity: 0.05
+        });
+        const glowSphere = new THREE.Mesh(glowGeometry, glowMaterial);
+        scene.add(glowSphere);
+
+        // Point Light
+        const pointLight = new THREE.PointLight(0x7B5CFA, 2, 10);
+        pointLight.position.set(0, 0, 0);
+        scene.add(pointLight);
+
+        // Particles
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 150;
+        const posArray = new Float32Array(particlesCount * 3);
+        const driftArray = new Float32Array(particlesCount * 3);
+
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 16; // Random range -8 to 8
+            driftArray[i] = (Math.random() - 0.5) * 0.01; // Random drift speed
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.05,
+            color: 0x7B5CFA,
+            transparent: true,
+            opacity: 0.7
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        // Mouse Parallax Interaction
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        const windowHalfX = window.innerWidth / 2;
+        const windowHalfY = window.innerHeight / 2;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX - windowHalfX);
+            mouseY = (event.clientY - windowHalfY);
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Render Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Continuous rotation
+            sphere.rotation.y += 0.003;
+            sphere.rotation.x += 0.001;
+            
+            glowSphere.rotation.y += 0.003;
+            glowSphere.rotation.x += 0.001;
+
+            // Smooth Mouse Parallax
+            targetX = mouseX * 0.0005;
+            targetY = mouseY * 0.0003;
+            
+            sphere.rotation.y += 0.05 * (targetX - sphere.rotation.y);
+            sphere.rotation.x += 0.05 * (targetY - sphere.rotation.x);
+            
+            // Particle drift loop
+            const positions = particlesGeometry.attributes.position.array;
+            for(let i = 0; i < particlesCount * 3; i+=3) {
+                positions[i] += driftArray[i];
+                positions[i+1] += driftArray[i+1];
+                positions[i+2] += driftArray[i+2];
+                
+                // Boundary reset (looping inside bounds)
+                if(positions[i] > 8 || positions[i] < -8) driftArray[i] *= -1;
+                if(positions[i+1] > 8 || positions[i+1] < -8) driftArray[i+1] *= -1;
+                if(positions[i+2] > 8 || positions[i+2] < -8) driftArray[i+2] *= -1;
+            }
+            particlesGeometry.attributes.position.needsUpdate = true;
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // === 2. GSAP Animations ===
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Load Reveal
+        gsap.to(".hero-elem", {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out",
+            delay: 0.3
+        });
+
+        // Hero Scroll Fade
+        ScrollTrigger.create({
+            trigger: ".hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: 1,
+            animation: gsap.timeline()
+                .to(sphere.scale, {x: 0, y: 0, z: 0, duration: 1, ease: "power2.in"}, 0)
+                .to(glowSphere.scale, {x: 0, y: 0, z: 0, duration: 1, ease: "power2.in"}, 0)
+                .to(particlesMaterial, {opacity: 0, duration: 0.8}, 0)
+        });
+
+        // Services Stagger Cards
+        gsap.to(".service-card", {
+            scrollTrigger: {
+                trigger: ".services-grid",
+                start: "top 85%",
+            },
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.12,
+            ease: "power2.out"
+        });
+
+        // Project Progress Bars Fill
+        document.querySelectorAll('.progress-fill').forEach(bar => {
+            let width = bar.getAttribute('data-width');
+            gsap.to(bar, {
+                scrollTrigger: {
+                    trigger: bar,
+                    start: "top 90%",
+                },
+                width: width + "%",
+                duration: 1.5,
+                ease: "power3.out",
+                delay: 0.2
+            });
+        });
+
+        // Stats Count Up
+        document.querySelectorAll('.stat-number').forEach(stat => {
+            let target = stat.getAttribute('data-target');
+            let prefix = stat.getAttribute('data-prefix') || "";
+            let suffix = stat.getAttribute('data-suffix') || "";
+            
+            gsap.to({val: 0}, {
+                scrollTrigger: {
+                    trigger: ".stats-container",
+                    start: "top 85%"
+                },
+                val: target,
+                duration: 2.5,
+                ease: "power2.out",
+                onUpdate: function() {
+                    stat.innerText = prefix + Math.floor(this.targets()[0].val) + suffix;
+                }
+            });
+        });
+
+        // === 3. UI Interactions ===
+        // Navbar Scroll
+        window.addEventListener("scroll", () => {
+            if(window.scrollY > 50) {
+                document.getElementById("navbar").classList.add("scrolled");
+            } else {
+                document.getElementById("navbar").classList.remove("scrolled");
+            }
+        });
+
+        // Mobile Hamburger Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
